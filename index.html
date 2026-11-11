@@ -1,0 +1,295 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dulce Encanto | Pastelería</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: #fff9f8;
+  color: #594047;
+}
+
+header {
+  background: #f8dce5;
+  padding: 20px 7%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 15px;
+}
+
+.logo {
+  color: #a64f70;
+  font-size: 25px;
+  font-weight: bold;
+}
+
+nav a {
+  text-decoration: none;
+  color: #704454;
+  margin: 8px;
+  font-weight: bold;
+}
+
+nav a:hover {
+  color: #c15e83;
+}
+
+.inicio {
+  min-height: 430px;
+  padding: 90px 20px;
+  text-align: center;
+  background: linear-gradient(#fce8ed, #fff4f3);
+}
+
+.inicio h1 {
+  color: #a64f70;
+  font-size: 45px;
+  margin-bottom: 20px;
+}
+
+.inicio p {
+  font-size: 18px;
+  margin-bottom: 25px;
+}
+
+.boton {
+  display: inline-block;
+  background: #b95e80;
+  color: white;
+  padding: 14px 28px;
+  border: none;
+  border-radius: 30px;
+  text-decoration: none;
+  cursor: pointer;
+  font-size: 16px;
+}
+
+.boton:hover {
+  background: #914461;
+}
+
+section {
+  padding: 65px 8%;
+  text-align: center;
+}
+
+h2 {
+  color: #a64f70;
+  font-size: 32px;
+  margin-bottom: 15px;
+}
+
+.subtitulo {
+  margin-bottom: 30px;
+}
+
+.productos {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 25px;
+}
+
+.tarjeta {
+  background: white;
+  padding: 15px;
+  border-radius: 18px;
+  box-shadow: 0 4px 15px #efd7de;
+}
+
+.tarjeta img {
+  width: 100%;
+  height: 210px;
+  object-fit: cover;
+  border-radius: 13px;
+}
+
+.tarjeta h3 {
+  color: #a64f70;
+  margin: 15px 0 10px;
+}
+
+.tarjeta p {
+  line-height: 1.5;
+}
+
+.precio {
+  font-weight: bold;
+  color: #a64f70;
+  margin: 12px;
+}
+
+#nosotros {
+  background: #fce8ed;
+}
+
+#nosotros p {
+  max-width: 700px;
+  margin: auto;
+  line-height: 1.8;
+}
+
+#contacto {
+  background: #fff4f3;
+}
+
+#contacto p {
+  margin: 15px;
+  line-height: 1.6;
+}
+
+footer {
+  background: #f1cbd7;
+  text-align: center;
+  padding: 25px;
+  line-height: 1.8;
+}
+
+@media (max-width: 700px) {
+  header {
+    justify-content: center;
+    text-align: center;
+  }
+
+  nav {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  nav a {
+    font-size: 14px;
+  }
+
+  .inicio h1 {
+    font-size: 32px;
+  }
+
+  .productos {
+    grid-template-columns: 1fr;
+  }
+
+  section {
+    padding: 45px 6%;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">♡ Dulce Encanto</div>
+
+  <nav>
+    <a href="#inicio">Inicio</a>
+    <a href="#menu">Menú</a>
+    <a href="#nosotros">Nosotros</a>
+    <a href="#contacto">Contacto</a>
+  </nav>
+</header>
+
+<section class="inicio" id="inicio">
+  <h1>Un mundo lleno de dulzura ♡</h1>
+  <p>Pasteles y postres hechos con amor para tus momentos especiales.</p>
+  <a href="#menu" class="boton">Ver nuestros pasteles</a>
+</section>
+
+<section id="menu">
+  <h2>♡ Nuestro menú ♡</h2>
+  <p class="subtitulo">Descubre nuestros deliciosos postres.</p>
+
+  <div class="productos">
+
+    <div class="tarjeta">
+      <img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=600" alt="Pastel de chocolate">
+      <h3>Pastel de chocolate</h3>
+      <p>Delicioso pastel con suave cobertura de chocolate.</p>
+      <p class="precio">$350 MXN</p>
+    </div>
+
+    <div class="tarjeta">
+      <img src="https://images.unsplash.com/photo-1464349095431-e9a21285b5f3?w=600" alt="Pastel de fresa">
+      <h3>Pastel de fresa</h3>
+      <p>Esponjoso pastel con crema y fresas naturales.</p>
+      <p class="precio">$380 MXN</p>
+    </div>
+
+    <div class="tarjeta">
+      <img src="https://images.unsplash.com/photo-1488477181946-6428a0291777?w=600" alt="Postre de fresa">
+      <h3>Cheesecake</h3>
+      <p>Postre cremoso con una base crujiente.</p>
+      <p class="precio">$280 MXN</p>
+    </div>
+
+    <div class="tarjeta">
+      <img src="https://images.unsplash.com/photo-1511920170033-f8396924c348?w=600" alt="Café">
+      <h3>Café especial</h3>
+      <p>Una deliciosa bebida para acompañar tu postre.</p>
+      <p class="precio">$55 MXN</p>
+    </div>
+
+    <div class="tarjeta">
+      <img src="https://images.unsplash.com/photo-1486427944299-d1955d23e34d?w=600" alt="Cupcakes">
+      <h3>Cupcakes</h3>
+      <p>Pequeños pastelitos decorados con mucho amor.</p>
+      <p class="precio">$45 MXN</p>
+    </div>
+
+    <div class="tarjeta">
+      <img src="https://images.unsplash.com/photo-1551024506-0bccd828d307?w=600" alt="Donas">
+      <h3>Donas glaseadas</h3>
+      <p>Donas suaves con deliciosos toppings.</p>
+      <p class="precio">$35 MXN</p>
+    </div>
+
+  </div>
+</section>
+
+<section id="nosotros">
+  <h2>♡ Sobre nosotros</h2>
+  <p>
+    Dulce Encanto es una pastelería creada para compartir
+    momentos felices a través de deliciosos postres.
+    Nos encanta preparar cada producto con dedicación,
+    creatividad y mucho amor. Queremos que cada visita
+    sea una experiencia dulce e inolvidable.
+  </p>
+</section>
+
+<section id="contacto">
+  <h2>♡ Haz tu pedido</h2>
+  <p>¿Se acerca una celebración o simplemente tienes antojo?</p>
+  <p>¡Nos encantará endulzar tu día!</p>
+
+  <button class="boton" onclick="hacerPedido()">
+    Quiero hacer un pedido
+  </button>
+</section>
+
+<footer>
+  <p>♡ Dulce Encanto - Pastelería ♡</p>
+  <p>Hecho con amor y un toque de dulzura.</p>
+  <p>Proyecto escolar de diseño web.</p>
+</footer>
+
+<script>
+function hacerPedido() {
+  alert("¡Gracias por visitar Dulce Encanto! ♡ Para realizar tu pedido, contáctanos directamente.");
+}
+</script>
+
+</body>
+</html>
