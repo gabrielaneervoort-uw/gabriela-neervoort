@@ -150,6 +150,57 @@ h2 {
   line-height: 1.6;
 }
 
+/* Nueva sección de registro */
+#registro {
+  background: #fce8ed;
+}
+
+.formulario-registro {
+  background: white;
+  max-width: 500px;
+  margin: 25px auto 0;
+  padding: 30px;
+  border-radius: 18px;
+  box-shadow: 0 4px 15px #efd7de;
+  text-align: left;
+}
+
+.formulario-registro label {
+  display: block;
+  color: #704454;
+  font-weight: bold;
+  margin: 15px 0 8px;
+}
+
+.formulario-registro input {
+  width: 100%;
+  padding: 13px;
+  border: 1px solid #e5b9c8;
+  border-radius: 10px;
+  font-size: 16px;
+  outline: none;
+}
+
+.formulario-registro input:focus {
+  border-color: #b95e80;
+}
+
+.formulario-registro button {
+  margin-top: 22px;
+  width: 100%;
+}
+
+.aviso-registro {
+  margin-top: 18px;
+  padding: 12px;
+  background: #fff4f3;
+  border-radius: 10px;
+  color: #704454;
+  font-size: 14px;
+  line-height: 1.6;
+  text-align: center;
+}
+
 footer {
   background: #f1cbd7;
   text-align: center;
@@ -184,6 +235,10 @@ footer {
   section {
     padding: 45px 6%;
   }
+
+  .formulario-registro {
+    padding: 22px;
+  }
 }
 </style>
 </head>
@@ -198,6 +253,7 @@ footer {
     <a href="#menu">Menú</a>
     <a href="#nosotros">Nosotros</a>
     <a href="#contacto">Contacto</a>
+    <a href="#registro">Registro</a>
   </nav>
 </header>
 
@@ -279,6 +335,47 @@ footer {
   </button>
 </section>
 
+<!-- Nueva función en desarrollo -->
+<section id="registro">
+  <h2>♡ Registro de clientes</h2>
+  <p class="subtitulo">Crea una cuenta para futuras funciones de Dulce Encanto.</p>
+
+  <div class="formulario-registro">
+    <h3 style="color: #a64f70; text-align: center;">
+      Función en desarrollo
+    </h3>
+
+    <form onsubmit="mostrarRegistro(event)">
+      <label for="nombre">Nombre completo:</label>
+      <input
+        type="text"
+        id="nombre"
+        name="nombre"
+        placeholder="Escribe tu nombre"
+        required
+      >
+
+      <label for="correo">Correo electrónico:</label>
+      <input
+        type="email"
+        id="correo"
+        name="correo"
+        placeholder="ejemplo@correo.com"
+        required
+      >
+
+      <button type="submit" class="boton">
+        Vista previa de registro
+      </button>
+    </form>
+
+    <div class="aviso-registro">
+      Este formulario todavía no registra ni almacena datos.
+      La conexión con Supabase Auth se realizará en una etapa posterior.
+    </div>
+  </div>
+</section>
+
 <footer>
   <p>♡ Dulce Encanto - Pastelería ♡</p>
   <p>Hecho con amor y un toque de dulzura.</p>
@@ -289,7 +386,18 @@ footer {
 function hacerPedido() {
   alert("¡Gracias por visitar Dulce Encanto! ♡ Para realizar tu pedido, contáctanos directamente.");
 }
+
+function mostrarRegistro(event) {
+  event.preventDefault();
+
+  alert(
+    "¡Gracias por tu interés en Dulce Encanto! ♡ " +
+    "Esta es solamente una vista previa. " +
+    "Tus datos no se han guardado ni enviado."
+  );
+}
 </script>
 
 </body>
+</html>
 </html>
