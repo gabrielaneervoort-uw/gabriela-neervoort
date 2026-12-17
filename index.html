@@ -150,7 +150,6 @@ h2 {
   line-height: 1.6;
 }
 
-/* Nueva sección de registro */
 #registro {
   background: #fce8ed;
 }
@@ -163,6 +162,12 @@ h2 {
   border-radius: 18px;
   box-shadow: 0 4px 15px #efd7de;
   text-align: left;
+}
+
+.formulario-registro h3 {
+  color: #a64f70;
+  text-align: center;
+  margin-bottom: 20px;
 }
 
 .formulario-registro label {
@@ -178,16 +183,25 @@ h2 {
   border: 1px solid #e5b9c8;
   border-radius: 10px;
   font-size: 16px;
-  outline: none;
 }
 
 .formulario-registro input:focus {
-  border-color: #b95e80;
+  outline: 2px solid #b95e80;
 }
 
 .formulario-registro button {
-  margin-top: 22px;
+  margin-top: 20px;
   width: 100%;
+}
+
+.boton-secundario {
+  background: #fff4f3;
+  color: #914461;
+  border: 1px solid #e5b9c8;
+}
+
+.boton-secundario:hover {
+  background: #f8dce5;
 }
 
 .aviso-registro {
@@ -199,6 +213,22 @@ h2 {
   font-size: 14px;
   line-height: 1.6;
   text-align: center;
+}
+
+#mensaje {
+  margin-top: 15px;
+  text-align: center;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+#zona-cuenta {
+  display: none;
+  text-align: center;
+  margin-top: 25px;
+  padding: 20px;
+  background: #fff4f3;
+  border-radius: 12px;
 }
 
 footer {
@@ -253,7 +283,7 @@ footer {
     <a href="#menu">Menú</a>
     <a href="#nosotros">Nosotros</a>
     <a href="#contacto">Contacto</a>
-    <a href="#registro">Registro</a>
+    <a href="#registro">Mi cuenta</a>
   </nav>
 </header>
 
@@ -284,7 +314,7 @@ footer {
     </div>
 
     <div class="tarjeta">
-      <img src="https://images.unsplash.com/photo-1488477181946-6428a0291777?w=600" alt="Postre de fresa">
+      <img src="https://images.unsplash.com/photo-1488477181946-6428a0291777?w=600" alt="Cheesecake">
       <h3>Cheesecake</h3>
       <p>Postre cremoso con una base crujiente.</p>
       <p class="precio">$280 MXN</p>
@@ -335,44 +365,93 @@ footer {
   </button>
 </section>
 
-<!-- Nueva función en desarrollo -->
 <section id="registro">
-  <h2>♡ Registro de clientes</h2>
-  <p class="subtitulo">Crea una cuenta para futuras funciones de Dulce Encanto.</p>
+  <h2>♡ Mi cuenta</h2>
+  <p class="subtitulo">
+    Regístrate o inicia sesión en Dulce Encanto.
+  </p>
 
   <div class="formulario-registro">
-    <h3 style="color: #a64f70; text-align: center;">
-      Función en desarrollo
-    </h3>
 
-    <form onsubmit="mostrarRegistro(event)">
-      <label for="nombre">Nombre completo:</label>
-      <input
-        type="text"
-        id="nombre"
-        name="nombre"
-        placeholder="Escribe tu nombre"
-        required
-      >
+    <div id="formularios">
+      <h3>Crear una cuenta</h3>
 
-      <label for="correo">Correo electrónico:</label>
-      <input
-        type="email"
-        id="correo"
-        name="correo"
-        placeholder="ejemplo@correo.com"
-        required
-      >
+      <form id="form-registro">
+        <label for="nombre">Nombre completo:</label>
+        <input
+          type="text"
+          id="nombre"
+          placeholder="Escribe tu nombre"
+          required
+        >
 
-      <button type="submit" class="boton">
-        Vista previa de registro
+        <label for="correo-registro">Correo electrónico:</label>
+        <input
+          type="email"
+          id="correo-registro"
+          placeholder="ejemplo@correo.com"
+          required
+        >
+
+        <label for="clave-registro">Contraseña:</label>
+        <input
+          type="password"
+          id="clave-registro"
+          placeholder="Mínimo 6 caracteres"
+          minlength="6"
+          required
+        >
+
+        <button type="submit" class="boton">
+          Registrarme
+        </button>
+      </form>
+
+      <div class="aviso-registro">
+        ¿Ya tienes una cuenta? Inicia sesión aquí.
+      </div>
+
+      <form id="form-login">
+        <label for="correo-login">Correo electrónico:</label>
+        <input
+          type="email"
+          id="correo-login"
+          placeholder="Tu correo electrónico"
+          required
+        >
+
+        <label for="clave-login">Contraseña:</label>
+        <input
+          type="password"
+          id="clave-login"
+          placeholder="Tu contraseña"
+          required
+        >
+
+        <button type="submit" class="boton boton-secundario">
+          Iniciar sesión
+        </button>
+      </form>
+    </div>
+
+    <div id="zona-cuenta">
+      <h3>♡ ¡Bienvenido a Dulce Encanto!</h3>
+      <p id="saludo"></p>
+      <p id="correo-cuenta"></p>
+
+      <button id="cerrar-sesion" class="boton">
+        Cerrar sesión
       </button>
-    </form>
+    </div>
+
+    <p id="mensaje" role="status" aria-live="polite"></p>
 
     <div class="aviso-registro">
-      Este formulario todavía no registra ni almacena datos.
-      La conexión con Supabase Auth se realizará en una etapa posterior.
+      Tus datos de cuenta son administrados por Supabase Auth.
+      Tu nombre se guarda en la tabla de perfiles.
+      Tu contraseña no se almacena en esa tabla.
     </div>
+
   </div>
 </section>
 
@@ -386,18 +465,214 @@ footer {
 function hacerPedido() {
   alert("¡Gracias por visitar Dulce Encanto! ♡ Para realizar tu pedido, contáctanos directamente.");
 }
+</script>
 
-function mostrarRegistro(event) {
-  event.preventDefault();
+<script type="module">
+import { createClient } from
+  "https://esm.sh/@supabase/supabase-js@2";
 
-  alert(
-    "¡Gracias por tu interés en Dulce Encanto! ♡ " +
-    "Esta es solamente una vista previa. " +
-    "Tus datos no se han guardado ni enviado."
-  );
+const SUPABASE_URL =
+  "https://qthrmfvpvplsdhltkoxe.supabase.co";
+
+const SUPABASE_KEY =
+  "sb_publishable_mPCMYOfeG_4dSibTd5ye6g_qCcwR2RH";
+
+const supabase = createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY
+);
+
+const formularioRegistro =
+  document.getElementById("form-registro");
+
+const formularioLogin =
+  document.getElementById("form-login");
+
+const formularios =
+  document.getElementById("formularios");
+
+const zonaCuenta =
+  document.getElementById("zona-cuenta");
+
+const mensaje =
+  document.getElementById("mensaje");
+
+function mostrarMensaje(texto, error = false) {
+  mensaje.textContent = texto;
+  mensaje.style.color = error ? "#b42318" : "#704454";
 }
+
+async function guardarYMostrarPerfil(user) {
+  // Consultar si el usuario ya tiene un perfil
+  const { data: perfilExistente, error: errorConsulta } =
+    await supabase
+      .from("perfiles")
+      .select("id, nombre")
+      .eq("user_id", user.id)
+      .maybeSingle();
+
+  if (errorConsulta) {
+    throw errorConsulta;
+  }
+
+  let perfil = perfilExistente;
+
+  // Si todavía no existe, guardar el perfil
+  if (!perfil) {
+    const nombre =
+      user.user_metadata?.nombre || "Cliente";
+
+    const { data, error } = await supabase
+      .from("perfiles")
+      .insert({
+        user_id: user.id,
+        nombre: nombre
+      })
+      .select("id, nombre")
+      .single();
+
+    if (error) {
+      throw error;
+    }
+
+    perfil = data;
+  }
+
+  formularios.style.display = "none";
+  zonaCuenta.style.display = "block";
+
+  document.getElementById("saludo").textContent =
+    "Hola, " + perfil.nombre + " ♡";
+
+  document.getElementById("correo-cuenta").textContent =
+    "Correo: " + user.email;
+
+  mostrarMensaje("Tu perfil está guardado correctamente.");
+}
+
+// Registro de una cuenta nueva
+formularioRegistro.addEventListener("submit", async (event) => {
+  event.preventDefault();
+  mostrarMensaje("Creando tu cuenta...");
+
+  const nombre =
+    document.getElementById("nombre").value.trim();
+
+  const email =
+    document.getElementById("correo-registro").value.trim();
+
+  const password =
+    document.getElementById("clave-registro").value;
+
+  if (!nombre) {
+    mostrarMensaje("Escribe tu nombre completo.", true);
+    return;
+  }
+
+  try {
+    const { data, error } = await supabase.auth.signUp({
+      email: email,
+      password: password,
+      options: {
+        data: {
+          nombre: nombre
+        }
+      }
+    });
+
+    if (error) throw error;
+
+    if (data.session && data.user) {
+      await guardarYMostrarPerfil(data.user);
+    } else {
+      mostrarMensaje(
+        "Tu cuenta fue creada. Revisa tu correo para confirmar el registro. Después inicia sesión aquí."
+      );
+    }
+
+    formularioRegistro.reset();
+
+  } catch (error) {
+    mostrarMensaje(
+      "No se pudo completar el registro: " + error.message,
+      true
+    );
+  }
+});
+
+// Inicio de sesión
+formularioLogin.addEventListener("submit", async (event) => {
+  event.preventDefault();
+  mostrarMensaje("Iniciando sesión...");
+
+  const email =
+    document.getElementById("correo-login").value.trim();
+
+  const password =
+    document.getElementById("clave-login").value;
+
+  try {
+    const { data, error } =
+      await supabase.auth.signInWithPassword({
+        email: email,
+        password: password
+      });
+
+    if (error) throw error;
+
+    await guardarYMostrarPerfil(data.user);
+    formularioLogin.reset();
+
+  } catch (error) {
+    mostrarMensaje(
+      "No se pudo iniciar sesión: " + error.message,
+      true
+    );
+  }
+});
+
+// Cerrar sesión
+document.getElementById("cerrar-sesion")
+  .addEventListener("click", async () => {
+    const { error } = await supabase.auth.signOut();
+
+    if (error) {
+      mostrarMensaje(
+        "No se pudo cerrar sesión: " + error.message,
+        true
+      );
+      return;
+    }
+
+    zonaCuenta.style.display = "none";
+    formularios.style.display = "block";
+
+    mostrarMensaje("Sesión cerrada correctamente.");
+  });
+
+// Recuperar la sesión al recargar la página
+async function revisarSesion() {
+  const { data, error } = await supabase.auth.getSession();
+
+  if (error) {
+    mostrarMensaje("No se pudo recuperar la sesión.", true);
+    return;
+  }
+
+  if (data.session?.user) {
+    try {
+      await guardarYMostrarPerfil(data.session.user);
+    } catch (errorPerfil) {
+      mostrarMensaje(
+        "No se pudo consultar el perfil: " + errorPerfil.message,
+        true
+      );
+    }
+  }
+}
+
+revisarSesion();
 </script>
 
 </body>
-</html>
 </html>
